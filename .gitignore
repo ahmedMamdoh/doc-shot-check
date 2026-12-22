@@ -1,0 +1,4 @@
+node_modules/
+report.html
+*.tgz
+.DS_Store

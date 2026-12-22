@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo workspace settings</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #1c2a3d; background: #f2f6fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 2rem; background: white; border-bottom: 1px solid #d3deef; }
+    header span { font-weight: 750; }
+    main { max-width: 62rem; margin: auto; padding: 2.5rem 2rem; }
+    h1 { margin: 0 0 .35rem; font-size: 2.2rem; line-height: 1.15; }
+    h2 { margin: 0 0 .65rem; font-size: 1.25rem; }
+    p { margin: 0; color: #485c78; }
+    button { font: inherit; font-weight: 620; padding: .5rem .85rem; border: 1px solid #a8b8d0; border-radius: .45rem; color: #173254; background: white; cursor: pointer; }
+    nav { margin-bottom: 1.5rem; }
+    .card { margin-top: 1.5rem; max-width: 43rem; padding: 1.4rem; border: 1px solid #c4d5ec; border-radius: .8rem; background: white; }
+    .plan { margin-top: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; border-radius: .55rem; background: #eaf3ff; }
+    .plan strong { display: block; }
+    .previous .plan { background: #f2f4f8; }
+    .previous #action { color: #173254; background: white; border-color: #a8b8d0; }
+    #action { color: white; background: #164c9c; border-color: #164c9c; }
+  </style>
+</head>
+<body>
+  <header><span>Demo Workspace</span><button id="settings" aria-controls="settings-menu" aria-expanded="false">Settings</button></header>
+  <main>
+    <nav id="settings-menu" aria-label="Settings" hidden><button id="billing">Billing</button></nav>
+    <section id="welcome"><h1>Workspace settings</h1></section>
+    <section id="billing-panel" hidden>
+      <h1>Plan and billing</h1>
+      <p>Review your subscription and manage your payment details.</p>
+      <div class="card">
+        <h2>Current plan</h2>
+        <div class="plan">
+          <div><strong id="plan-name">Team</strong><span id="plan-price">$24 / month</span></div>
+          <button id="action">Change plan</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const settings = document.querySelector('#settings');
+    const menu = document.querySelector('#settings-menu');
+    settings.addEventListener('click', () => {
+      menu.hidden = !menu.hidden;
+      settings.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    document.querySelector('#billing').addEventListener('click', () => {
+      document.querySelector('#welcome').hidden = true;
+      document.querySelector('#billing-panel').hidden = false;
+    });
+    if (new URLSearchParams(location.search).get('edition') === 'previous') {
+      document.body.classList.add('previous');
+      document.querySelector('#plan-name').textContent = 'Standard';
+      document.querySelector('#plan-price').textContent = '$20 / month';
+      document.querySelector('#action').textContent = 'Manage plan';
+    }
+  </script>
+</body>
+</html>

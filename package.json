@@ -1,0 +1,25 @@
+{
+  "name": "doc-shot-check",
+  "version": "0.1.0",
+  "description": "Replay a Playwright flow against two versions of a page and compare the screenshots.",
+  "type": "module",
+  "bin": {
+    "doc-shot-check": "doc-shot-check.mjs"
+  },
+  "files": [
+    "doc-shot-check.mjs"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0"
+  }
+}
